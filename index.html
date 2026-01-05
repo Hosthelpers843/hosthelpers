@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Helpers | Charleston Airbnb Turnovers & Restocking</title>
+  <meta name="description" content="Host Helpers provides stress-free Airbnb/VRBO turnovers in Charleston: cleaning, linen resets, restocking essentials, and concierge stocking with photo reporting after every turnover." />
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --panel:#111827;
+      --card:#0f172a;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --line:rgba(255,255,255,.10);
+      --accent:#22c55e;
+      --accent2:#60a5fa;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 10% 10%, rgba(96,165,250,.20), transparent 55%),
+                  radial-gradient(900px 600px at 90% 20%, rgba(34,197,94,.18), transparent 55%),
+                  linear-gradient(180deg, #070a12, #0b0f19 35%, #060813);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .container{max-width:1120px;margin:0 auto;padding:0 20px}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(6,8,19,.65);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .logo{
+      width:38px;height:38px;border-radius:12px;
+      background: rgba(255,255,255,.08);
+      border:1px solid var(--line);
+      display:grid;place-items:center;
+      overflow:hidden;
+    }
+    .logo img{width:100%;height:100%;object-fit:contain;display:block}
+    .brand span{font-weight:700;letter-spacing:.2px}
+    .navlinks{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .navlinks a{
+      text-decoration:none;
+      color:var(--muted);
+      font-size:14px;
+      padding:8px 10px;
+      border-radius:10px;
+    }
+    .navlinks a:hover{background:rgba(255,255,255,.06);color:var(--text)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 14px;border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      text-decoration:none;
+      font-weight:600;
+      box-shadow: none;
+      cursor:pointer;
+    }
+    .btn:hover{background:rgba(255,255,255,.10)}
+    .btn.primary{
+      border-color: rgba(34,197,94,.45);
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(96,165,250,.55));
+      color:#061016;
+    }
+    .btn.primary:hover{filter:brightness(1.03)}
+    .hero{
+      padding:70px 0 36px;
+    }
+    .hero-grid{
+      display:grid;grid-template-columns: 1.25fr .85fr;gap:26px;align-items:stretch;
+    }
+    .kicker{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:8px 12px;border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--muted);
+      font-size:13px;
+    }
+    h1{
+      font-size: clamp(34px, 4.4vw, 52px);
+      margin:14px 0 10px;
+      line-height:1.07;
+      letter-spacing:-.8px;
+    }
+    .lead{
+      font-size:17px;
+      color:var(--muted);
+      max-width: 62ch;
+      margin: 10px 0 18px;
+    }
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .trust{
+      display:grid;grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:12px;margin-top:22px;
+    }
+    .pill{
+      padding:12px;border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .pill b{color:var(--text);font-weight:700}
+    .panel{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .panel h3{margin:0 0 10px;font-size:16px}
+    .panel p{margin:0;color:var(--muted);font-size:14px}
+    .mini-grid{
+      display:grid;grid-template-columns: 1fr 1fr; gap:12px; margin-top:12px;
+    }
+    .mini{
+      border:1px solid var(--line);border-radius:16px;
+      background: rgba(6,8,19,.35);
+      padding:12px;
+    }
+    .mini .t{font-weight:700;font-size:13px}
+    .mini .d{color:var(--muted);font-size:12px;margin-top:6px}
+    section{padding:52px 0}
+    .section-title{
+      display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    h2{
+      font-size: clamp(24px, 3vw, 34px);
+      margin:0;
+      letter-spacing:-.4px;
+    }
+    .sub{color:var(--muted);max-width:70ch;margin:6px 0 0}
+    .grid3{
+      display:grid;grid-template-columns: repeat(3, minmax(0,1fr)); gap:14px;
+    }
+    .card{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.22);
+    }
+    .card h3{margin:2px 0 8px}
+    .card p{margin:0;color:var(--muted)}
+    .list{margin:12px 0 0;padding-left:18px;color:var(--muted)}
+    .list li{margin:7px 0}
+    .pricing{
+      display:grid;grid-template-columns: repeat(3, minmax(0,1fr)); gap:14px;
+    }
+    .price{
+      font-size:30px;font-weight:800;margin:10px 0 6px;letter-spacing:-.5px
+    }
+    .badge{
+      display:inline-flex;align-items:center;
+      padding:6px 10px;border-radius:999px;
+      font-size:12px;font-weight:700;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--muted);
+    }
+    .badge.pop{border-color: rgba(34,197,94,.55); color:#c7f9d7; background: rgba(34,197,94,.12)}
+    .fine{font-size:12px;color:var(--muted);margin-top:10px}
+    .how{
+      display:grid;grid-template-columns: repeat(3, minmax(0,1fr)); gap:14px;
+    }
+    .stepnum{
+      width:34px;height:34px;border-radius:12px;
+      display:grid;place-items:center;
+      border:1px solid var(--line);
+      background: rgba(96,165,250,.10);
+      font-weight:800;
+    }
+    .split{
+      display:grid;grid-template-columns: 1fr 1fr; gap:14px;
+      align-items:start;
+    }
+    form{
+      display:grid;gap:10px;
+    }
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:110px;resize:vertical}
+    label{font-size:13px;color:var(--muted)}
+    .row{display:grid;grid-template-columns: 1fr 1fr; gap:10px}
+    .footer{
+      padding:40px 0 60px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+    }
+    .footgrid{display:grid;grid-template-columns: 1.2fr .8fr; gap:14px}
+    .small{font-size:12px;color:var(--muted)}
+    .faq details{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 16px;
+      padding:12px 14px;
+      margin-bottom:10px;
+    }
+    .faq summary{
+      cursor:pointer;
+      font-weight:700;
+      color:var(--text);
+      outline:none;
+    }
+    .faq p{margin:10px 0 0;color:var(--muted)}
+    .note{
+      padding:12px 14px;border-radius:16px;border:1px dashed rgba(255,255,255,.22);
+      color:var(--muted);background: rgba(0,0,0,.12);
+      font-size:13px;
+    }
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns: 1fr}
+      .trust{grid-template-columns: 1fr}
+      .grid3{grid-template-columns: 1fr}
+      .pricing{grid-template-columns: 1fr}
+      .how{grid-template-columns: 1fr}
+      .split{grid-template-columns: 1fr}
+      .row{grid-template-columns: 1fr}
+      .footgrid{grid-template-columns: 1fr}
+      .navlinks{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Host Helpers Home">
+          <div class="logo" title="Logo">
+            <!-- Put your logo file in the SAME folder as this HTML and name it: logo.png -->
+            <img src="logo.png" alt="Host Helpers logo" onerror="this.style.display='none'; this.parentElement.innerHTML='HH'; this.parentElement.style.fontWeight='800'; this.parentElement.style.color='rgba(229,231,235,.9)';">
+          </div>
+          <span>Host Helpers</span>
+        </a>
+        <nav class="navlinks" aria-label="Primary">
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#how">How it works</a>
+          <a href="#checklist">Checklist</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="btn primary" href="#contact">Request a Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker">🏡 Charleston STR Turnovers • Cleaning + Restocking</div>
+            <h1>Stress-free Airbnb turnovers — every stay.</h1>
+            <p class="lead">
+              Host Helpers provides reliable <b>turnover cleaning</b>, <b>linen resets</b>, and <b>restocking</b> for short-term rentals across the Charleston area.
+              One partner. Clear communication. Guest-ready every time.
+            </p>
+            <div class="cta-row">
+              <a class="btn primary" href="#contact">Get a quote</a>
+              <a class="btn" href="#pricing">See pricing</a>
+              <a class="btn" href="#services">What we do</a>
+            </div>
+
+            <div class="trust">
+              <div class="pill"><b>Photo reporting</b><br/>After every turnover.</div>
+              <div class="pill"><b>Restock handled</b><br/>Essentials + concierge options.</div>
+              <div class="pill"><b>Guest-ready standard</b><br/>Repeatable checklist every time.</div>
+            </div>
+          </div>
+
+          <aside class="panel" aria-label="Quick overview">
+            <h3>What we handle</h3>
+            <p>Cleaning, linens, staging, restocking, and issue alerts — so you don’t juggle vendors or last-minute surprises.</p>
+
+            <div class="mini-grid" role="list">
+              <div class="mini" role="listitem">
+                <div class="t">Turnover Cleaning</div>
+                <div class="d">Full reset between guests</div>
+              </div>
+              <div class="mini" role="listitem">
+                <div class="t">Linen Reset</div>
+                <div class="d">Beds made + laundry managed</div>
+              </div>
+              <div class="mini" role="listitem">
+                <div class="t">Restocking</div>
+                <div class="d">Paper goods, toiletries, coffee/tea</div>
+              </div>
+              <div class="mini" role="listitem">
+                <div class="t">Concierge Stocking</div>
+                <div class="d">Food/drinks per host preferences</div>
+              </div>
+            </div>
+
+            <p class="fine">Serving Charleston & surrounding areas • Airbnb • VRBO • Property managers</p>
+            <div class="note">
+              <b>Tip:</b> Replace <span class="mono">logo.png</span> with your real logo file (same folder) to display it automatically.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Services built for short-term rentals</h2>
+            <p class="sub">You’re not hiring “a cleaner.” You’re getting a turnover partner with consistent standards and clear reporting.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <span class="badge">Core</span>
+            <h3>Essential Turnover</h3>
+            <p>Full cleaning + linen reset + guest-ready staging.</p>
+            <ul class="list">
+              <li>Full turnover clean (kitchen, baths, floors)</li>
+              <li>Beds stripped & made</li>
+              <li>Laundry reset</li>
+              <li>Trash removal</li>
+              <li>Post-clean photo confirmation</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge pop">Most Popular</span>
+            <h3>Turnover + Restock</h3>
+            <p>Everything in Essential, plus restocking the essentials.</p>
+            <ul class="list">
+              <li>Paper goods (TP, paper towels)</li>
+              <li>Toiletries (soap, shampoo, etc.)</li>
+              <li>Coffee/tea station reset</li>
+              <li>Trash bags + basic cleaning supplies</li>
+              <li>Supplies reimbursed by host</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge">Premium</span>
+            <h3>White-Glove Host Support</h3>
+            <p>Premium service for higher-end listings and hands-off owners.</p>
+            <ul class="list">
+              <li>Priority scheduling</li>
+              <li>Grocery + beverage concierge</li>
+              <li>Custom host checklist per property</li>
+              <li>Damage/maintenance alerts</li>
+              <li>Detailed reporting + recommendations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Simple, transparent pricing</h2>
+            <p class="sub">Final pricing depends on size, condition, and frequency. Discounts available for recurring clients.</p>
+          </div>
+        </div>
+
+        <div class="pricing">
+          <div class="card">
+            <span class="badge">Base</span>
+            <h3>1–2 Bedrooms</h3>
+            <div class="price">$175</div>
+            <p>Starting price for Essential Turnover.</p>
+            <ul class="list">
+              <li>Turnover cleaning</li>
+              <li>Linen & laundry reset</li>
+              <li>Trash removal</li>
+              <li>Photo confirmation</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge pop">Most common</span>
+            <h3>3 Bedrooms</h3>
+            <div class="price">$225</div>
+            <p>Starting price for Essential Turnover.</p>
+            <ul class="list">
+              <li>Turnover cleaning</li>
+              <li>Linen & laundry reset</li>
+              <li>Trash removal</li>
+              <li>Photo confirmation</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge">Larger homes</span>
+            <h3>4+ Bedrooms</h3>
+            <div class="price">$275+</div>
+            <p>Starting price (quoted per property).</p>
+            <ul class="list">
+              <li>Turnover cleaning</li>
+              <li>Linen & laundry reset</li>
+              <li>Trash removal</li>
+              <li>Photo confirmation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="split" style="margin-top:14px;">
+          <div class="card">
+            <h3>Restocking</h3>
+            <p><b>$60–$85</b> per turnover (plus supplies reimbursed by host).</p>
+            <ul class="list">
+              <li>Paper goods + toiletries</li>
+              <li>Coffee/tea station reset</li>
+              <li>Trash bags + basic cleaning supplies</li>
+              <li>Optional handling fee available</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Concierge add-ons</h3>
+            <p>Built for premium guest experiences.</p>
+            <ul class="list">
+              <li>Grocery & beverage stocking: <b>$95–$150</b></li>
+              <li>Mid-stay refresh: <b>$125+</b></li>
+              <li>Emergency / same-day clean: <b>+$75</b></li>
+              <li>Seasonal setup & special requests: <b>Custom</b></li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="fine">*Prices shown are starting rates. We’ll confirm an exact quote after a quick property details form (below).</p>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>How it works</h2>
+            <p class="sub">Three steps to consistent 5-star ready turnovers.</p>
+          </div>
+        </div>
+
+        <div class="how">
+          <div class="card">
+            <div class="stepnum">1</div>
+            <h3 style="margin-top:10px;">Share your schedule</h3>
+            <p>Send turnover dates (or share calendar access). We confirm timing and scope.</p>
+          </div>
+          <div class="card">
+            <div class="stepnum">2</div>
+            <h3 style="margin-top:10px;">We clean + reset</h3>
+            <p>Turnover cleaning, linens, staging, and restocking per your preferences.</p>
+          </div>
+          <div class="card">
+            <div class="stepnum">3</div>
+            <h3 style="margin-top:10px;">You get proof</h3>
+            <p>We send photos + a quick completion report, plus any issues we spot.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Turnover checklist & reporting</h2>
+            <p class="sub">A repeatable standard — so every guest walks into the same great experience.</p>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="card">
+            <h3>Turnover checklist</h3>
+            <ul class="list">
+              <li><b>Bedrooms:</b> strip & remake beds, fresh linens, surfaces wiped, floors cleaned</li>
+              <li><b>Bathrooms:</b> sanitize toilet/shower/sink, replace towels, restock toiletries, empty trash</li>
+              <li><b>Kitchen:</b> wipe counters/appliances, reset coffee station, check dishes, replace trash bags</li>
+              <li><b>Living areas:</b> dust surfaces, vacuum/mop, reset furniture</li>
+              <li><b>Final:</b> thermostat set, lights off, doors locked, photos taken</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Host completion report</h3>
+            <p class="sub" style="margin-top:0">Sent by text or email after each turnover.</p>
+            <div class="note mono" style="margin-top:10px;">
+              ✅ Turnover completed<br/>
+              🕒 Date & time<br/>
+              📸 Photos attached<br/>
+              ⚠️ Issues noted (if any)<br/>
+              🧼 Supplies restocked<br/>
+              🏡 Property guest-ready
+            </div>
+            <p class="fine">Want a custom checklist per property? We’ll build it into your account.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>FAQ</h2>
+            <p class="sub">Quick answers to the most common host questions.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Do you provide supplies?</summary>
+            <p>Hosts typically reimburse supplies based on your preferences. We can shop, deliver, and restock items you approve (paper goods, toiletries, coffee/tea, and more).</p>
+          </details>
+
+          <details>
+            <summary>Do you handle groceries and drinks?</summary>
+            <p>Yes — we offer concierge stocking (food, beverages, and custom items). You choose the list and budget; we handle the execution.</p>
+          </details>
+
+          <details>
+            <summary>How do you confirm the property is guest-ready?</summary>
+            <p>After each turnover we send a quick completion report with photos, plus any issues (damage, missing items, maintenance concerns).</p>
+          </details>
+
+          <details>
+            <summary>What areas do you serve?</summary>
+            <p>Charleston and surrounding areas. If you’re unsure, send the property area and we’ll confirm availability.</p>
+          </details>
+
+          <details>
+            <summary>Can you work with property managers?</summary>
+            <p>Absolutely. We support managers with overflow coverage, backup cleaning, and ongoing contracts.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Request a quote</h2>
+            <p class="sub">Tell us about your property and we’ll respond with pricing + availability.</p>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="card">
+            <h3>Quick quote form</h3>
+            <form id="quoteForm">
+              <div class="row">
+                <div>
+                  <label for="name">Name</label>
+                  <input id="name" name="name" placeholder="Your name" required />
+                </div>
+                <div>
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="phone" placeholder="(843) 555-1234" />
+                </div>
+              </div>
+
+              <div class="row">
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="you@email.com" required />
+                </div>
+                <div>
+                  <label for="beds">Bedrooms</label>
+                  <select id="beds" name="beds">
+                    <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row">
+                <div>
+                  <label for="address">Property area / neighborhood</label>
+                  <input id="address" name="address" placeholder="e.g., Downtown, Mount Pleasant, Folly Beach" />
+                </div>
+                <div>
+                  <label for="service">Primary need</label>
+                  <select id="service" name="service">
+                    <option>Essential Turnover</option>
+                    <option>Turnover + Restock</option>
+                    <option>White-Glove Host Support</option>
+                    <option>Emergency / Backup Coverage</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="notes">Notes (turnover frequency, special items, parking access, etc.)</label>
+                <textarea id="notes" name="notes" placeholder="Tell us anything helpful..."></textarea>
+              </div>
+
+              <button class="btn primary" type="submit">Send request</button>
+              <p class="fine">This button opens your email client with the details. To make it fully automated, connect this form to Formspree/Google Forms.</p>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Contact</h3>
+            <p>Want to move faster? Text/email us and we’ll respond quickly.</p>
+            <ul class="list">
+              <li><b>Email:</b> <span class="mono">hosthelpers843@gmail.com</span> (replace with yours)</li>
+              <li><b>Instagram:</b> <span class="mono">@hosthelpers</span></li>
+              <li><b>Service area:</b> Charleston & surrounding areas</li>
+            </ul>
+
+            <div class="note" style="margin-top:12px;">
+              <b>Pro tip:</b> Create a Google Business Profile for “Short-Term Rental Cleaning” and start collecting reviews early.
+            </div>
+
+            <div class="cta-row" style="margin-top:14px;">
+              <a class="btn" href="https://instagram.com/hosthelpers" target="_blank" rel="noopener">Visit Instagram</a>
+              <a class="btn" href="#pricing">Pricing</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div class="container">
+        <div class="footgrid">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div class="logo" aria-hidden="true">
+                <img src="logo.png" alt="" onerror="this.style.display='none'; this.parentElement.innerHTML='HH'; this.parentElement.style.fontWeight='800'; this.parentElement.style.color='rgba(229,231,235,.9)';">
+              </div>
+              <div>
+                <div style="font-weight:800">Host Helpers</div>
+                <div class="small">Charleston Airbnb/VRBO Turnovers • Cleaning + Restocking</div>
+              </div>
+            </div>
+            <div class="small">© <span id="year"></span> Host Helpers. All rights reserved.</div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;align-items:center;">
+            <a class="btn" href="#services">Services</a>
+            <a class="btn" href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('quoteForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const beds = document.getElementById('beds').value;
+      const address = document.getElementById('address').value.trim();
+      const service = document.getElementById('service').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      const to = "hosthelpers843@gmail.com"; // CHANGE THIS
+      const subject = encodeURIComponent("Host Helpers Quote Request");
+      const body = encodeURIComponent(
+        `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nBedrooms: ${beds}\nArea/Neighborhood: ${address}\nService: ${service}\n\nNotes:\n${notes}\n`
+      );
+
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
